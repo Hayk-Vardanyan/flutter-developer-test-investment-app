@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:stock_investment_app/core/services/get_it.dart';
+import 'package:stock_investment_app/features/stockes/presentation/pages/stocks_screen.dart';
 
 void main() {
+  registerGetIt();
+
   runApp(const MyApp());
 }
 
@@ -15,27 +19,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
         useMaterial3: true,
       ),
-      home: const HomePage(),
+      home: StocksScreen(),
     );
   }
 }
-
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text(
-          'Stock Investment',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        centerTitle: true,
-        backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-      ),
-    );
-  }
-} 
